@@ -13,7 +13,7 @@
 
 There are a great many "ML from scratch" repositories. Most of them share two problems: the
 implementations are never checked against anything, so subtle errors survive indefinitely, and
-the claims in the prose — *regularisation helps*, *bagging reduces variance* — are assertions
+the claims in the prose (*regularisation helps*, *bagging reduces variance*) are assertions
 rather than measurements.
 
 This one is built the other way round. Nothing in these lessons is asserted. Every table below
@@ -21,8 +21,8 @@ was produced by a script in this repository, `make report` rewrites all of them 
 and CI fails the build if a committed number no longer follows from committed code. Every
 estimator is pinned by a test at one of the tiers described below.
 
-I am a machine learning scientist — PhD in NLP, now building production LLM and ranking
-systems — and this is the material I use when I teach fundamentals. It is a companion to
+I am a machine learning scientist (PhD in NLP, now building production LLM and ranking
+systems), and this is the material I use when I teach fundamentals. It is a companion to
 [ml-learning-paths](https://github.com/mohammadi-hadi/ml-learning-paths), which says what to
 study; this says what to build while you study it.
 
@@ -32,7 +32,7 @@ study; this says what to build while you study it.
 |---|---|---|
 | 1 | [Linear regression, solved three ways](lessons/01-linear-regression.md) | Normal equations lose two digits per decade of conditioning; QR loses none; the predictions never notice |
 | 2 | [Gradient descent and its friends](lessons/02-gradient-descent.md) | The stable step size is exactly `2/L`, the fastest is `2/(L+m)`, and mini-batch descent with a fixed step never converges |
-| 3 | [Regularisation and the bias-variance trade-off](lessons/03-regularization.md) | The decomposition is an identity — all three terms measured, and they add up |
+| 3 | [Regularisation and the bias-variance trade-off](lessons/03-regularization.md) | The decomposition is an identity: all three terms measured, and they add up |
 | 4 | [Logistic regression, and metrics that lie](lessons/04-logistic-regression.md) | 99% accurate and 0.000 recall on the same model; F1 improves 15× by changing the threshold |
 | 5 | [Trees, and why one is never enough](lessons/05-trees-and-ensembles.md) | Bagging cuts variance 5× and leaves bias alone; boosting halves the bias |
 | 6 | [Evaluation](lessons/06-evaluation.md) | An ROC AUC of 0.923 on data that contains nothing at all |
@@ -44,7 +44,7 @@ result rather than a few per cent.
 ## The headline
 
 Lesson 6 runs three pipelines over a dataset whose features and labels are drawn
-independently. Nothing can be learned from it — the honest score is chance, by construction —
+independently. Nothing can be learned from it (the honest score is chance, by construction),
 so every point above 0.5 is a measurement of a mistake rather than an estimate of anything:
 
 <!-- results: leakage-selection -->
@@ -70,7 +70,7 @@ make check          # test + lint + fail if any committed number moved
 ```
 
 Everything runs on a laptop CPU in under two minutes. No downloads, no GPU, no API keys, no
-datasets to fetch — every dataset is generated from a seed by
+datasets to fetch: every dataset is generated from a seed by
 [`datasets.py`](src/ml_foundations/datasets.py).
 
 ## How the implementations are verified
@@ -117,12 +117,12 @@ Each lesson marks where its results belong:
 `make report` runs every experiment and writes the tables in. CI runs the same command and
 fails if the working tree changed, so a committed number that no longer follows from committed
 code cannot survive a pull request. The check is enforced on one operating system and one
-Python version with pinned `numpy`, `scipy` and `scikit-learn` — the last digits of a matrix
+Python version with pinned `numpy`, `scipy` and `scikit-learn`: the last digits of a matrix
 factorisation depend on which BLAS is installed, and a check that failed for that reason would
 be switched off within a week.
 
 Everything is rounded to three decimals for the same reason. Where a quantity is *inherently*
-rounding error — how far two solvers of the same problem drift apart — it is reported as a count
+rounding error (how far two solvers of the same problem drift apart), it is reported as a count
 of surviving digits rather than as a mantissa, because the count is a property of the problem
 and the mantissa is a property of the machine.
 
@@ -134,7 +134,7 @@ the pixels are not**, and that is the right split.
 
 The implementations depend on **numpy and nothing else**. scikit-learn appears only as the
 thing they are checked against, and in the experiments that need a reference model. The command
-line is stdlib `argparse`. matplotlib is optional — without it every table still regenerates,
+line is stdlib `argparse`. matplotlib is optional: without it every table still regenerates,
 and only the figures are skipped.
 
 ## Layout
@@ -167,14 +167,14 @@ tests/             the verification described above
   Use scikit-learn.
 - **Nothing here covers deep learning, sequence models, or anything a GPU would help with.**
   Different subject; the fundamentals come first.
-- **Lesson 6's leakage results are measured on one shape of problem** — many features, few
+- **Lesson 6's leakage results are measured on one shape of problem**: many features, few
   rows. Leakage severity depends on the setting, and the scaler result is a reminder that not
   every kind of leakage is worth the same.
 
 ## References
 
 The material is standard; the framing and the measurements are mine. Where a specific method
-has an origin worth citing it is cited in the docstring of the code that implements it —
+has an origin worth citing it is cited in the docstring of the code that implements it:
 Polyak (1964) for momentum, Friedman (1991) for the regression surface, Friedman (2001) for
 gradient boosting, Friedman, Hastie and Tibshirani (2010) for coordinate descent, Kingma and Ba
 (2015) for Adam.
@@ -185,11 +185,11 @@ Linear Algebra* for lesson 1.
 
 ## Related
 
-- [ml-learning-paths](https://github.com/mohammadi-hadi/ml-learning-paths) — which courses to
+- [ml-learning-paths](https://github.com/mohammadi-hadi/ml-learning-paths): which courses to
   take, in what order, for which role
-- [modern-ai-engineering](https://github.com/mohammadi-hadi/modern-ai-engineering) — the same
+- [modern-ai-engineering](https://github.com/mohammadi-hadi/modern-ai-engineering): the same
   approach applied to production LLM systems
-- [trajectory-judge](https://github.com/mohammadi-hadi/trajectory-judge) — what an LLM judge
+- [trajectory-judge](https://github.com/mohammadi-hadi/trajectory-judge): what an LLM judge
   misses when an agent reaches the right answer the wrong way
 
 ## Citation
@@ -211,6 +211,6 @@ If ML Foundations is useful in your work, please cite it (see [CITATION.cff](CIT
 
 Corrections are welcome, particularly to the mathematics or to a claim that does not hold up.
 A pull request that changes a result must run `make report` so the lessons and the code stay in
-step — CI will insist on it.
+step. CI will insist on it.
 
 MIT licensed. Written by [Hadi Mohammadi](https://mohammadi.cv).

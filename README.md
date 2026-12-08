@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-*Machine learning fundamentals implemented from scratch in numpy — where every implementation is checked against an independent reference, and every number in every lesson is regenerated from the code by continuous integration.*
+*Machine learning fundamentals implemented from scratch in NumPy. Every estimator is pinned by a test, and every number in every lesson is regenerated from the code by continuous integration.*
 
 </div>
 

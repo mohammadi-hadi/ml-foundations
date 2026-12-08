@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ml-foundations"
 version = "0.1.0"
-description = "Machine learning fundamentals implemented from scratch, checked against reference implementations, with every number in the lessons regenerated from code"
+description = "Machine learning fundamentals implemented from scratch in NumPy, every estimator pinned by a test, with every number in the lessons regenerated from code"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Hadi Mohammadi" }]
